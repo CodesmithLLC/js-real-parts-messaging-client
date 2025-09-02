@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "start": "node main.ts"
+  },
+  "dependencies": {
+    "fastify": "^5.5.0"
+  }
+}
