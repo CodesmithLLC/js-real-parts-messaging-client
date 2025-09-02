@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "start": "node main.ts"
+    "start": "deno run --allow-net --unstable-kv main.ts"
   },
   "dependencies": {
     "fastify": "^5.5.0"
