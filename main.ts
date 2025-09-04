@@ -1,7 +1,13 @@
 import Fastify from "fastify";
+import fastifyStatic from "@fastify/static";
+import { resolve } from "node:path";
 
-const app = Fastify();
+const app = Fastify({ logger: true });
 const kv = await Deno.openKv();
+
+app.register(fastifyStatic, {
+  root: resolve(import.meta.dirname!, "./src"),
+});
 
 app.get("/messages", async () => {
   const messages = [];
