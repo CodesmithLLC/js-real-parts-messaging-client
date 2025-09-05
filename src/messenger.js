@@ -1,6 +1,8 @@
+// add event listeners to both buttons
 document.querySelector("#refresh").addEventListener("click", getMessages);
 document.querySelector("#send").addEventListener("click", postMessage);
 
+// get messages on page load
 getMessages();
 
 async function getMessages() {
