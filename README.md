@@ -6,9 +6,13 @@ Frontend: HTML, CSS & JavaScript 😇
 
 ## Getting Started
 
-Running this application requires that [Deno](https://deno.com/) be installed in your local development evironment. Follow the instructions at https://deno.com/ for installation.
+First, clone this repository into your local development environment. If this is your first time doing so, you can follow [GitHub's official documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) for step-by-step instructions.
+
+Running this application also requires that [Deno](https://deno.com/) be installed in your local development evironment. Follow the instructions at https://deno.com/ for installation.
 
 Once Deno is installed, open up your terminal and run the following commands in order to start the application.
+
+NOTE: Make sure your current working directory is this repository before running the commands below. If you're unsure what your current working directory is, run `pwd` and examine the resulting filepath.
 
 ```bash
 deno install
