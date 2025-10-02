@@ -4,7 +4,7 @@ export default defineConfig({
   root: "./src",
   server: {
     proxy: {
-      "/messages": "http://localhost:3000/",
+      "/messages": "http://localhost:8000",
     },
   },
 });

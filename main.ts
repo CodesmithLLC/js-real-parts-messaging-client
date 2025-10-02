@@ -1,15 +1,16 @@
-import Fastify from "fastify";
-import fastifyStatic from "@fastify/static";
+import { Hono } from "hono";
+import { logger } from "hono/logger";
+import { serveStatic } from "hono/deno";
 import { resolve } from "node:path";
 
-const app = Fastify({ logger: true });
+const app = new Hono();
 const kv = await Deno.openKv();
 
-app.register(fastifyStatic, {
-  root: resolve(import.meta.dirname!, "./src"),
-});
+app.use(logger());
 
-app.get("/messages", async () => {
+app.use("*", serveStatic({ root: resolve(import.meta.dirname!, "./src") }));
+
+app.get("/messages", async (c) => {
   const messages = [];
   for await (
     const entry of kv.list({ prefix: ["messages"] }, { reverse: true })
@@ -19,14 +20,12 @@ app.get("/messages", async () => {
       ...(entry.value as object),
     });
   }
-  return messages;
+  return c.json(messages);
 });
 
-app.post("/messages", async (request) => {
-  const { content, author } = request.body as {
-    content: string;
-    author: string;
-  };
+app.post("/messages", async (c) => {
+  const { content, author } = await c.req.json();
+
   const timestamp = Date.now();
   const messageId = crypto.randomUUID();
 
@@ -37,7 +36,9 @@ app.post("/messages", async (request) => {
     id: messageId,
   });
 
-  return { success: true, id: messageId };
+  return c.json({ success: true, id: messageId });
 });
 
-app.listen({ port: 3000 });
+export default {
+  fetch: app.fetch,
+};
